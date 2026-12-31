@@ -114,7 +114,23 @@ footer .fine{max-width:78ch;margin-top:16px}
  section{padding:44px 0}.head{padding:40px 0 20px}
 }
 @media(max-width:480px){.wrap{padding-inline:18px}.tool{padding:20px 18px}.plan-t th,.plan-t td{padding:12px 6px;font-size:15px}.plan-t thead b{font-size:23px}}
+[data-theme=light] .to-light,[data-theme=dark] .to-dark{display:none}
+:root{--bg:#f5f7f6;--soft:#e9eeeb;--card:#fff;--btn:#0b6848;color-scheme:light}
+[data-theme=dark]{--bg:#171c1a;--soft:#1e2421;--card:#222926;--ink:#e4e9e6;--mute:#a8b4ae;--line:#38423d;--field:#74817a;--green:#86c9ab;--btn:#1f7a57;--green-d:#26906a;--red:#f2a088;--amber:#40361b;color-scheme:dark}
+.btn{background:var(--btn);border-color:var(--btn)}
+.tool,input,select,.links{background:var(--card)}
+.logo circle{stroke:var(--green)}.logo rect{fill:var(--green)}
+.theme{font:500 15px "Public Sans",sans-serif;background:none;border:1px solid var(--field);border-radius:6px;padding:8px 12px;color:var(--ink);cursor:pointer;white-space:nowrap;order:2}
+.links{order:1;margin-left:auto}.menu{order:3}
+@media(min-width:901px){.links{background:none}}
+@media(max-width:900px){.theme{margin-left:auto}.top .wrap{gap:10px}}
+@media(max-width:480px){.theme,.menu{font-size:14px;padding:7px 9px}.top .wrap{gap:8px}}
 </style>
+<script>
+(function(){var d=document.documentElement,s=null;try{s=localStorage.getItem("theme")}catch(e){}
+d.dataset.theme=s==="dark"||s==="light"?s:matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light";
+window.toggleTheme=function(){var t=d.dataset.theme==="dark"?"light":"dark";d.dataset.theme=t;try{localStorage.setItem("theme",t)}catch(e){}}})();
+</script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
 {"@type":"Person","@id":"#sourya","name":"Sourya Narra","jobTitle":"CEO of Quantara"},
@@ -125,6 +141,7 @@ footer .fine{max-width:78ch;margin-top:16px}
 <header class="top"><div class="wrap">
  <a class="logo" href="#home"><svg width="30" height="30" viewBox="0 0 30 30" fill="none" aria-hidden="true"><circle cx="14.5" cy="14.5" r="11" stroke="#0b6848" stroke-width="2.2"/><rect x="7.5" y="14" width="2.8" height="6.5" rx=".9" fill="#0b6848" opacity=".55"/><rect x="11.3" y="11" width="2.8" height="9.5" rx=".9" fill="#0b6848" opacity=".78"/><rect x="15.1" y="7.5" width="2.8" height="13" rx=".9" fill="#0b6848"/><polyline points="8.9,15 12.7,11.5 16.5,8 20.3,5.8" stroke="#b98a17" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Quantara</a>
  <button class="menu" type="button" aria-expanded="false" aria-controls="links">Menu</button>
+ <button class="theme" type="button" onclick="toggleTheme()"><span class="to-dark">Dark mode</span><span class="to-light">Light mode</span></button>
  <nav class="links" id="links" aria-label="Main">
   <a href="#home">Check your numbers</a><a href="#how">How it works</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a><a class="btn" href="#early">Join the waitlist</a>
  </nav>
